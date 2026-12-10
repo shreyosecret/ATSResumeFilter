@@ -8,6 +8,8 @@ A Python simulator that parses resumes the way a simple applicant tracking syste
 
 This is **a simulator modeled on documented ATS behavior**, not a reproduction of any vendor's system. Workday, Greenhouse, Lever and iCIMS are proprietary, and nothing here says how any of them scores a real person.
 
+New to the project? [docs/HOW_IT_WORKS.md](docs/HOW_IT_WORKS.md) explains every step from scratch, with the math.
+
 ## The app
 
 ![Resume check](docs/screenshots/resume-check.png)
