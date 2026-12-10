@@ -39,7 +39,7 @@ The app is built for each operating system by GitHub Actions ([desktop app workf
 
 **Everything is included.** The download runs every feature with no other install: the three parsers of this project (simple, layout-aware, learned), the comparison parsers OpenResume and pyresparser with their combined vote, the semantic scorer, the visual check (OCR), the deep skill scan (SkillNer with its 31,000-skill database), and a ranking pool of 252 resumes (16 fictional, 236 real from the public CC0 LiveCareer dataset). OpenResume (AGPL-3.0) and pyresparser (GPL-3.0) are separate programs in the `engines` folder, called by the app and never linked into it; their licenses and source links are in `engines/THIRD_PARTY.md` and the build steps in [`scripts/build_engines.py`](scripts/build_engines.py). The deep skill scan uses spaCy's medium English model instead of the large one SkillNer recommends: on 11 test resumes it found 88% of the same skills (the large model would add about 400 MB).
 
-Each download is about 340 to 445 MB. It contains Python, every library, the MiniLM language model and the OCR models. The semantic scorer runs that model through onnxruntime instead of PyTorch: same weights and same output (within 2e-7), at a fraction of the size. The app opens in its own window on Windows and macOS, and in your browser on Linux. A browser-mode app quits on its own a few minutes after you close its tab. Your data, the learned model and a log file are kept in `~/.ats_sim` (or `%APPDATA%\ats_sim` on Windows). The app never goes online unless you turn on *Check for new versions* in About; then it asks GitHub for the latest version number and nothing else.
+Each download is about 510 to 645 MB. It contains Python, every library, the MiniLM language model and the OCR models. The semantic scorer runs that model through onnxruntime instead of PyTorch: same weights and same output (within 2e-7), at a fraction of the size. The app opens in its own window on Windows and macOS, and in your browser on Linux. A browser-mode app quits on its own a few minutes after you close its tab. Your data, the learned model and a log file are kept in `~/.ats_sim` (or `%APPDATA%\ats_sim` on Windows). The app never goes online unless you turn on *Check for new versions* in About; then it asks GitHub for the latest version number and nothing else.
 
 **Signing the builds**
 
@@ -63,7 +63,7 @@ With `pywebview` installed (the `desktop` extra) the app opens in its own window
 <td><img src="docs/screenshots/candidate-dark.png" alt="Candidate details, dark theme"></td>
 </tr></table>
 
-**Shipping notes.** The stand-alone builds come from `packaging/ats_sim.spec` (PyInstaller); `python scripts/fetch_minilm_onnx.py --out build/minilm-onnx && pyinstaller packaging/ats_sim.spec` builds one locally for the system you run it on. They are not code-signed, which is why the operating system warns on first launch; signing needs paid Apple and Windows developer certificates. There is no Intel-Mac build yet. Without the `embeddings` or `onnx` extra, a source install still works, using a lighter LSA fallback that it labels as such. The older Streamlit developer dashboard is still available with `streamlit run app.py`.
+**Shipping notes.** The stand-alone builds come from `packaging/ats_sim.spec` (PyInstaller); `python scripts/fetch_minilm_onnx.py --out build/minilm-onnx && pyinstaller packaging/ats_sim.spec` builds one locally for the system you run it on. They are not code-signed, which is why the operating system warns on first launch; signing needs paid Apple and Windows developer certificates. Without the `embeddings` or `onnx` extra, a source install still works, using a lighter LSA fallback that it labels as such. The older Streamlit developer dashboard is still available with `streamlit run app.py`.
 
 ## What it models (and what it deliberately does not)
 
@@ -92,7 +92,7 @@ streamlit run app.py                           # older developer dashboard
 python scripts/learning_curve.py               # experiment 5: results/learning/ (about 15 minutes)
 python scripts/format_diversity.py             # experiment 6: results/formats/ (50 generated formats)
 python scripts/geometry_ablation.py            # experiment 7: results/geometry/ (about an hour)
-pytest                                         # 158 tests (also run by GitHub Actions on every push)
+pytest                                         # 195 tests (also run by GitHub Actions on every push)
 
 # optional: rerun the ranking experiments with ~190 public resumes as distractors
 python scripts/fetch_public_resumes.py         # CC0 dataset, no Kaggle account needed
